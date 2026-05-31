@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>蘇恩聖 — Violinist</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,500;0,700;1,300;1,500&family=Inter:wght@200;300;400&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #d6dce6;
+      font-family: 'Cormorant Garamond', serif;
+    }
+
+    .card {
+      position: relative;
+      width: 520px;
+      height: 300px;
+      background: #f4f6f9;
+      border-radius: 4px;
+      overflow: hidden;
+      box-shadow:
+        0 28px 72px rgba(10,25,60,0.28),
+        0 4px 14px rgba(10,25,60,0.14);
+    }
+
+    .left-panel {
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      width: 200px;
+      background: linear-gradient(155deg, #1a2e52 0%, #0f1e3a 100%);
+    }
+
+    .paper-texture {
+      position: absolute;
+      inset: 0;
+      background-image: repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 29px,
+        rgba(30,60,120,0.05) 29px,
+        rgba(30,60,120,0.05) 30px
+      );
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .bow-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 3;
+    }
+
+
+    .left-content {
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      width: 200px;
+      z-index: 4;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 0 26px 36px;
+    }
+
+    .title-top {
+      font-family: 'Inter', sans-serif;
+      font-size: 8px;
+      font-weight: 200;
+      color: rgba(180,205,255,0.45);
+      letter-spacing: 0.38em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .name-zh {
+      font-size: 40px;
+      font-weight: 500;
+      color: #eef2fa;
+      letter-spacing: 0.06em;
+      line-height: 1;
+      margin-bottom: 5px;
+    }
+
+    .name-en {
+      font-size: 13px;
+      font-weight: 300;
+      font-style: italic;
+      color: rgba(140,180,255,0.75);
+      letter-spacing: 0.22em;
+    }
+
+    .right-content {
+      position: absolute;
+      left: 218px;
+      right: 0; top: 0; bottom: 0;
+      z-index: 4;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 0 24px 36px 32px;
+    }
+
+    .links {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .link-item {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      text-decoration: none;
+      transition: opacity 0.2s;
+    }
+    .link-item:hover { opacity: 0.55; }
+
+    .link-icon {
+      width: 28px; height: 28px;
+      border: 1px solid rgba(15,40,90,0.25);
+      border-radius: 2px;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      background: rgba(15,40,90,0.08);
+    }
+    .link-icon svg {
+      width: 12px; height: 12px;
+      fill: #1a2e52;
+      opacity: 0.65;
+    }
+
+    .link-label { display: flex; flex-direction: column; gap: 1px; }
+
+    .link-platform {
+      font-family: 'Inter', sans-serif;
+      font-size: 7.5px;
+      font-weight: 300;
+      color: rgba(15,40,90,0.38);
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+    .link-value {
+      font-size: 16px;
+      font-weight: 400;
+      color: #1a2e52;
+      letter-spacing: 0.03em;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="left-panel"></div>
+    <div class="paper-texture"></div>
+
+    <!-- 弓弦主視覺 -->
+    <svg class="bow-svg" viewBox="0 0 520 300" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="bowG" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%"   stop-color="#c8d8f0" stop-opacity="0.95"/>
+          <stop offset="35%"  stop-color="#8aaedd" stop-opacity="0.6"/>
+          <stop offset="100%" stop-color="#4a6fa5" stop-opacity="0.12"/>
+        </linearGradient>
+        <linearGradient id="bowG2" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%"   stop-color="#c8d8f0" stop-opacity="0.4"/>
+          <stop offset="45%"  stop-color="#8aaedd" stop-opacity="0.2"/>
+          <stop offset="100%" stop-color="#4a6fa5" stop-opacity="0.04"/>
+        </linearGradient>
+        <linearGradient id="strG" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%"   stop-color="#d0dff5" stop-opacity="0.2"/>
+          <stop offset="28%"  stop-color="#d0dff5" stop-opacity="0.45"/>
+          <stop offset="65%"  stop-color="#4a6fa5" stop-opacity="0.1"/>
+          <stop offset="100%" stop-color="#4a6fa5" stop-opacity="0.02"/>
+        </linearGradient>
+      </defs>
+
+      <!-- 四條弦線，最後一條延伸至過渡區 -->
+      <line x1="96"  y1="0" x2="96"  y2="300" stroke="url(#strG)" stroke-width="0.8"/>
+      <line x1="128" y1="0" x2="128" y2="300" stroke="url(#strG)" stroke-width="0.7"/>
+      <line x1="160" y1="0" x2="160" y2="300" stroke="url(#strG)" stroke-width="0.7"/>
+      <line x1="192" y1="0" x2="192" y2="300" stroke="url(#strG)" stroke-width="0.6"/>
+
+      <!-- 琴弓主線（原始角度）-->
+      <line x1="0" y1="175" x2="520" y2="42"
+            stroke="url(#bowG)" stroke-width="2.2" stroke-linecap="round"/>
+      <line x1="0" y1="181" x2="520" y2="48"
+            stroke="url(#bowG2)" stroke-width="0.9" stroke-linecap="round"/>
+      <line x1="0" y1="169" x2="520" y2="36"
+            stroke="url(#bowG2)" stroke-width="0.9" stroke-linecap="round"/>
+      <circle cx="4"   cy="175" r="3.5" fill="#c8d8f0" fill-opacity="0.7"/>
+      <circle cx="516" cy="42"  r="2"   fill="#4a6fa5" fill-opacity="0.4"/>
+    </svg>
+
+    <!-- 左側文字 -->
+    <div class="left-content">
+      <div class="title-top">Violinist</div>
+      <div class="name-zh">蘇恩聖</div>
+      <div class="name-en">Tom Su</div>
+    </div>
+
+    <!-- 右側連結 -->
+    <div class="right-content">
+      <div class="links">
+
+        <a class="link-item" href="https://www.threads.net/@violintom" target="_blank" rel="noopener">
+          <div class="link-icon">
+            <svg viewBox="0 0 192 192" xmlns="http://www.w3.org/2000/svg">
+              <path d="M141.537 88.988c-.88-.41-1.77-.806-2.67-1.187-1.56-17.52-10.51-27.566-26.558-27.672-9.617-.063-18.147 4.098-23.252 11.613l9.684 6.646c3.762-5.701 9.649-6.92 13.63-6.892 5.218.034 9.155 1.553 11.703 4.516 1.853 2.166 3.094 5.154 3.707 8.937-4.632-.787-9.646-.988-14.992-.595-15.088 1.055-24.79 10.25-24.154 23.22.328 6.65 3.671 12.362 9.424 16.095 4.9 3.16 11.207 4.717 17.765 4.342 8.641-.496 15.426-3.766 20.168-9.72 3.666-4.596 5.981-10.542 6.989-18.038 4.192 2.531 7.3 5.865 9.007 9.98 2.897 6.98 3.067 18.44-6.005 27.476-7.903 7.876-17.396 11.281-31.755 11.384-15.942-.115-27.98-5.236-35.778-15.215-7.32-9.384-11.099-22.895-11.236-40.163.137-17.268 3.916-30.779 11.236-40.163 7.798-9.979 19.836-15.1 35.778-15.215 16.073.117 28.297 5.256 36.33 15.276 3.939 4.92 6.907 11.052 8.862 18.225l11.358-3.031c-2.344-8.886-6.24-16.638-11.676-23.05-10.716-13.38-26.61-20.24-47.074-20.38h-.082c-20.43.14-36.142 7.013-46.735 20.426-9.458 12.128-14.33 28.92-14.487 49.942.157 21.022 5.029 37.814 14.487 49.942 10.593 13.413 26.305 20.286 46.735 20.426h.082c18.138-.124 30.895-5.087 41.339-15.497 13.596-13.554 13.187-30.637 8.694-41.108-3.288-7.927-9.602-14.296-18.753-18.882zm-30.636 28.739c-6.607.377-13.47-2.595-13.81-8.957-.26-4.796 3.42-10.158 14.535-10.886 1.274-.088 2.527-.132 3.762-.132 3.926 0 7.609.38 10.99 1.108-1.25 15.584-8.64 18.497-15.477 18.867z"/>
+            </svg>
+          </div>
+          <div class="link-label">
+            <span class="link-platform">Threads</span>
+            <span class="link-value">@violintom</span>
+          </div>
+        </a>
+
+        <a class="link-item" href="https://youtube.com/@tomessu2002" target="_blank" rel="noopener">
+          <div class="link-icon">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path d="M23.498 6.186a3.016 3.016 0 00-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 00.502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 002.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 002.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+            </svg>
+          </div>
+          <div class="link-label">
+            <span class="link-platform">YouTube</span>
+            <span class="link-value">@tomessu2002</span>
+          </div>
+        </a>
+
+        <a class="link-item" href="https://www.instagram.com/violintom" target="_blank" rel="noopener">
+          <div class="link-icon">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/>
+            </svg>
+          </div>
+          <div class="link-label">
+            <span class="link-platform">Instagram</span>
+            <span class="link-value">@violintom</span>
+          </div>
+        </a>
+
+      </div>
+    </div>
+  </div>
+</body>
+</html>
